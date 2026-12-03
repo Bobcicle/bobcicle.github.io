@@ -1,31 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Kanban - 100% Frontend</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #172b4d;
+      --col: #ebecf0;
+      --accent: #0052cc;
+    }
+    [data-theme="dark"] {
+      --bg: #121212;
+      --card: #1e1e1e;
+      --text: #e0e0e0;
+      --col: #2c2c2c;
+      --accent: #4c9aff;
+    }
+    body {
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      transition: background 0.3s, color 0.3s;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 900px;
+      margin: 0 auto 20px;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      max-width: 900px;
+      margin: 0 auto 20px;
+    }
+    input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--text);
+    }
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .column {
+      background: var(--col);
+      padding: 15px;
+      border-radius: 8px;
+      min-height: 300px;
+    }
+    .task {
+      background: var(--card);
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .task-actions button {
+      padding: 4px 8px;
+      font-size: 12px;
+      margin-left: 4px;
+    }
+  </style>
+</head>
 <body>
-<html>
 
-<h1>Hello world!</h1>
-<div><img src="img_hello_world.jpg" alt="Hello World from Space"
-style="width:100%;max-width:960px"></div>
-<p>This is the first file in my new Git Repo.</p>
-<p>A new line in our file!</p>
-<button id="like-btn">Likes: 0</button>
+  <header>
+    <h1>Tableau Kanban</h1>
+    <button id="themeBtn">Changer de thème</button>
+  </header>
 
-<script>
-  // 1. Grab the element from the page
-  const button = document.getElementById('like-btn');
-  let count = 0;
+  <div class="controls">
+    <input type="text" id="taskInput" placeholder="Nouvelle tâche...">
+    <button id="addBtn">Ajouter</button>
+  </div>
 
-  // 2. Listen for clicks and manually update the HTML
-  button.addEventListener('click', () => {
-    count = count + 1;
-    button.textContent = `Likes: ${count}`;
-  });
-</script>
-</body>
-</html><h1>Hello world!</h1>
-<div><img src="img_hello_world.jpg" alt="Hello World from Space"
-style="width:100%;max-width:960px"></div>
-<p>This is the first file in my new Git Repo.</p>
-<p>A new line in our file!</p>
+  <div class="board">
+    <div class="column" id="todo"><h2>À faire</h2></div>
+    <div class="column" id="doing"><h2>En cours</h2></div>
+    <div class="column" id="done"><h2>Terminé</h2></div>
+  </div>
 
+  <script>
+    let tasks = JSON.parse(localStorage.getItem('kanbanTasks')) || [
+      { id: 1, text: 'Tester ce code HTML', status: 'todo' },
+      { id: 2, text: 'Explorer le JavaScript natif', status: 'doing' }
+    ];
+
+    const saveAndRender = () => {
+      localStorage.setItem('kanbanTasks', JSON.stringify(tasks));
+      ['todo', 'doing', 'done'].forEach(status => {
+        const col = document.getElementById(status);
+        const title = col.querySelector('h2').outerHTML;
+        col.innerHTML = title;
+
+        tasks.filter(t => t.status === status).forEach(task => {
+          const div = document.createElement('div');
+          div.className = 'task';
+          div.innerHTML = `
+            <span>${task.text}</span>
+            <div class="task-actions">
+              ${status !== 'todo' ? `<button onclick="move(${task.id}, -1)">←</button>` : ''}
+              ${status !== 'done' ? `<button onclick="move(${task.id}, 1)">→</button>` : ''}
+              <button onclick="removeTask(${task.id})" style="background:#de350b">✕</button>
+            </div>
+          `;
+          col.appendChild(div);
+        });
+      });
+    };
+
+    document.getElementById('addBtn').onclick = () => {
+      const input = document.getElementById('taskInput');
+      if (!input.value.trim()) return;
+      tasks.push({ id: Date.now(), text: input.value, status: 'todo' });
+      input.value = '';
+      saveAndRender();
+    };
+
+    window.move = (id, dir) => {
+      const order = ['todo', 'doing', 'done'];
+      const task = tasks.find(t => t.id === id);
+      const nextIndex = order.indexOf(task.status) + dir;
+      if (order[nextIndex]) task.status = order[nextIndex];
+      saveAndRender();
+    };
+
+    window.removeTask = (id) => {
+      tasks = tasks.filter(t => t.id !== id);
+      saveAndRender();
+    };
+
+    document.getElementById('themeBtn').onclick = () => {
+      const current = document.body.getAttribute('data-theme');
+      document.body.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+    };
+
+    saveAndRender();
+  </script>
 </body>
 </html>
 
