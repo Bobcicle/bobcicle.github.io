@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Particules & Carte 3D - HTML/CSS/JS</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #090a0f;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: system-ui, sans-serif;
+      color: white;
+      perspective: 1000px; /* Active l'espace 3D */
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 340px;
+      padding: 40px 30px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      text-align: center;
+      transform-style: preserve-3d; /* Permet aux enfants de flotter en 3D */
+      transition: transform 0.1s ease-out;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    }
+    .card h1 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      transform: translateZ(40px); /* Fait ressortir le titre vers l'utilisateur */
+      background: linear-gradient(90deg, #00f2fe, #4facfe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+      transform: translateZ(25px);
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 8px 16px;
+      border-radius: 50px;
+      background: rgba(79, 172, 254, 0.2);
+      border: 1px solid #4facfe;
+      font-size: 0.8rem;
+      transform: translateZ(50px);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="canvas"></canvas>
+
+  <div class="card" id="card">
+    <h1>Effet 3D & Particules</h1>
+    <p>Bouge ton curseur pour repousser les particules, tisser des liens lumineux et incliner cette carte en temps réel.</p>
+    <div class="badge">100% Vanilla JS + CSS 3D</div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const card = document.getElementById('card');
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    // Position de la souris
+    const mouse = { x: null, y: null, radius: 130 };
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.x;
+      mouse.y = e.y;
+
+      // Calcul de l'inclinaison 3D de la carte
+      const xAxis = (width / 2 - e.pageX) / 20;
+      const yAxis = (height / 2 - e.pageY) / 20;
+      card.style.transform = `rotateY(${xAxis}deg) rotateX(${-yAxis}deg)`;
+    });
+
+    window.addEventListener('mouseleave', () => {
+      mouse.x = null;
+      mouse.y = null;
+      card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+    });
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      init();
+    });
+
+    // Création des particules
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 1.5;
+        this.vy = (Math.random() - 0.5) * 1.5;
+        this.size = Math.random() * 2 + 1;
+      }
+
+      update() {
+        // Rebond sur les bords
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+
+        // Interaction avec la souris (répulsion douce)
+        if (mouse.x !== null) {
+          const dx = mouse.x - this.x;
+          const dy = mouse.y - this.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance < mouse.radius) {
+            const force = (mouse.radius - distance) / mouse.radius;
+            this.x -= (dx / distance) * force * 4;
+            this.y -= (dy / distance) * force * 4;
+          }
+        }
+
+        this.x += this.vx;
+        this.y += this.vy;
+      }
+
+      draw() {
+        ctx.fillStyle = '#4facfe';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    let particles = [];
+    function init() {
+      particles = [];
+      const count = Math.min((width * height) / 9000, 120); // Adapte le nombre à l'écran
+      for (let i = 0; i < count; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    // Boucle d'animation principale
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+
+        // Relie les particules proches entre elles
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < 110) {
+            ctx.strokeStyle = `rgba(79, 172, 254, ${1 - dist / 110})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    init();
+    animate();
+  </script>
+</body>
+</html>
