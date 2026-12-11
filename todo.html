@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LocalStorage To-Do List</title>
+  <style>
+    body { font-family: sans-serif; max-width: 400px; margin: 2rem auto; }
+    li { display: flex; justify-content: space-between; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+  <h2>My Tasks</h2>
+  <input type="text" id="taskInput" placeholder="Add a new task...">
+  <button id="addBtn">Add</button>
+  <ul id="taskList"></ul>
+
+  <script>
+    const taskInput = document.getElementById('taskInput');
+    const addBtn = document.getElementById('addBtn');
+    const taskList = document.getElementById('taskList');
+
+    // 1. LOAD: Get saved tasks from localStorage (or start with an empty array)
+    let tasks = JSON.parse(localStorage.getItem('myTasks')) || [];
+
+    // 2. SAVE: Convert the array to a string and store it
+    function saveTasks() {
+      localStorage.setItem('myTasks', JSON.stringify(tasks));
+    }
+
+    // 3. RENDER: Display the tasks on the screen
+    function renderTasks() {
+      taskList.innerHTML = ''; // Clear current list
+      
+      tasks.forEach((task, index) => {
+        const li = document.createElement('li');
+        li.textContent = task;
+
+        // Add a delete button for each task
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = 'Delete';
+        deleteBtn.onclick = () => {
+          tasks.splice(index, 1); // Remove from array
+          saveTasks();            // Update localStorage
+          renderTasks();          // Re-draw the list
+        };
+
+        li.appendChild(deleteBtn);
+        taskList.appendChild(li);
+      });
+    }
+
+    // Add a new task when the button is clicked
+    addBtn.addEventListener('click', () => {
+      const text = taskInput.value.trim();
+      if (text !== '') {
+        tasks.push(text);
+        taskInput.value = '';
+        saveTasks();   // Update localStorage
+        renderTasks(); // Re-draw the list
+      }
+    });
+
+    // Run once when the page first loads to show saved tasks
+    renderTasks();
+  </script>
+
+</body>
+</html>
