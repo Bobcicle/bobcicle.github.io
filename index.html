@@ -1,35 +1,65 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Repository Files</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Gallery</title>
   <style>
-    body { font-family: sans-serif; padding: 2rem; line-height: 1.6; }
-    a { text-decoration: none; color: #0969da; font-size: 1.1rem; }
-    a:hover { text-decoration: underline; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; font-family: Arial, sans-serif; color: #1f2937; background: #f3f4f6; }
+    .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
+    aside { padding: 24px 16px; color: #f9fafb; background: #173b45; }
+    h1 { margin: 0 0 8px; font-size: 1.35rem; }
+    aside p { margin: 0 0 20px; color: #cbd5e1; font-size: .9rem; }
+    nav ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    nav a { display: block; padding: 10px 12px; border-radius: 6px; color: #f9fafb; text-decoration: none; }
+    nav a:hover, nav a:focus-visible, nav a[aria-current="page"] { color: #102a35; background: #d7f0e7; outline: none; }
+    main { display: flex; min-width: 0; flex-direction: column; padding: 16px; }
+    .viewer-title { margin: 0 0 12px; font-size: 1.1rem; }
+    iframe { width: 100%; flex: 1; min-height: 70vh; border: 1px solid #cbd5e1; border-radius: 6px; background: white; }
+    @media (max-width: 600px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { padding: 18px 14px; }
+      nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      main { padding: 12px; }
+      iframe { min-height: 65vh; }
+    }
   </style>
 </head>
 <body>
-  <h2>Select a file to launch:</h2>
-  <ul id="file-list">Loading files...</ul>
-
+  <div class="layout">
+    <aside>
+      <h1>Page Gallery</h1>
+      <p>Choose a page to view it here.</p>
+      <nav aria-label="HTML pages">
+        <ul>
+          <li><a href="index.html" target="page-frame" aria-current="page">Home</a></li>
+          <li><a href="index2.html" target="page-frame">Index 2</a></li>
+          <li><a href="index3.html" target="page-frame">Index 3</a></li>
+          <li><a href="index4.html" target="page-frame">Index 4</a></li>
+          <li><a href="flip1.html" target="page-frame">Flip 1</a></li>
+          <li><a href="attract.html" target="page-frame">Attract</a></li>
+          <li><a href="todo.html" target="page-frame">To do</a></li>
+          <li><a href="w3.html" target="page-frame">W3</a></li>
+          <li><a href="grid.html" target="page-frame">Grid</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main>
+      <h2 class="viewer-title">Selected page</h2>
+      <iframe name="page-frame" title="Selected page preview" src="index2.html"></iframe>
+    </main>
+  </div>
   <script>
-    const username = 'Bobcicle';
-    const repo = 'github.io';
-
-    fetch(`https://github.com{username}/${repo}/contents/`)
-      .then(response => response.json())
-      .then(data => {
-        const list = document.getElementById('file-list');
-        list.innerHTML = '';
-        data.forEach(file => {
-          // Hide index.html and hidden files from the list
-          if (file.name !== 'index.html' && !file.name.startsWith('.')) {
-            const li = document.createElement('li');
-            li.innerHTML = `<a href="${file.path}">${file.name}</a>`;
-            list.appendChild(li);
-          }
-        });
+    const pageLinks = document.querySelectorAll('nav a');
+    const viewerTitle = document.querySelector('.viewer-title');
+    pageLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        pageLinks.forEach((item) => item.removeAttribute('aria-current'));
+        link.setAttribute('aria-current', 'page');
+        viewerTitle.textContent = link.textContent;
       });
+    });
   </script>
 </body>
 </html>
