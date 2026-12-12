@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Repository Files</title>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; line-height: 1.6; }
+    a { text-decoration: none; color: #0969da; font-size: 1.1rem; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h2>Select a file to launch:</h2>
+  <ul id="file-list">Loading files...</ul>
+
+  <script>
+    const username = 'YOUR_USERNAME';
+    const repo = 'YOUR_REPO';
+
+    fetch(`https://github.com{username}/${repo}/contents/`)
+      .then(response => response.json())
+      .then(data => {
+        const list = document.getElementById('file-list');
+        list.innerHTML = '';
+        data.forEach(file => {
+          // Hide index.html and hidden files from the list
+          if (file.name !== 'index.html' && !file.name.startsWith('.')) {
+            const li = document.createElement('li');
+            li.innerHTML = `<a href="${file.path}">${file.name}</a>`;
+            list.appendChild(li);
+          }
+        });
+      });
+  </script>
+</body>
+</html>
