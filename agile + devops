@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A practical Agile and DevOps product development playbook.">
+<title>Agile + DevOps Product Development Playbook</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#172033; --muted:#64748b; --line:#e2e8f0; --paper:#ffffff;
+  --canvas:#f4f7fb; --accent:#315fce; --accent-dark:#244aa7;
+  --accent-soft:#edf3ff; --code:#111827; --green:#16835d;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--canvas); color:var(--ink);
+  font:16px/1.7 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.hero {
+  color:#fff; padding:58px 24px 52px;
+  background:radial-gradient(ellipse at 85% 15%,rgba(255,255,255,.19),transparent 32%),
+             linear-gradient(125deg,#172c57 0%,#315fce 58%,#477fce 100%);
+}
+.hero-inner { max-width:1000px; margin:0 auto; }
+.eyebrow {
+  display:inline-block; border:1px solid rgba(255,255,255,.35);
+  border-radius:999px; padding:5px 12px; font-size:.78rem;
+  letter-spacing:.09em; text-transform:uppercase; font-weight:700;
+}
+h1 { font-size:clamp(2.1rem,5vw,3.6rem); line-height:1.08; letter-spacing:-.035em; margin:18px 0 14px; max-width:850px; }
+.hero p { max-width:760px; color:rgba(255,255,255,.86); font-size:1.08rem; margin:0; }
+.hero .objective { margin-top:22px; padding:14px 18px; border-left:3px solid #a8c5ff; background:rgba(255,255,255,.10); border-radius:0 10px 10px 0; }
+main { max-width:1000px; margin:32px auto 70px; padding:0 22px; }
+article {
+  background:var(--paper); border:1px solid var(--line); border-radius:18px;
+  padding:clamp(22px,4vw,48px); box-shadow:0 12px 36px rgba(30,55,90,.06);
+}
+h2 { margin:44px 0 14px; padding-bottom:10px; border-bottom:1px solid var(--line); font-size:1.65rem; line-height:1.25; letter-spacing:-.02em; scroll-margin-top:20px; }
+h2:first-child { margin-top:0; }
+h3 { margin:26px 0 10px; font-size:1.13rem; color:#263b60; }
+p { margin:10px 0 16px; }
+strong { color:#1c2d4d; }
+blockquote { margin:18px 0; padding:13px 18px; border-left:4px solid var(--accent); background:var(--accent-soft); border-radius:0 10px 10px 0; }
+hr { border:0; border-top:1px solid var(--line); margin:38px 0; }
+ul,ol { padding-left:1.5rem; }
+li { padding-left:3px; margin:5px 0; }
+table { width:100%; border-collapse:separate; border-spacing:0; margin:18px 0 24px; font-size:.94rem; }
+thead th { background:#eef3fb; color:#263b60; font-weight:700; }
+th,td { text-align:left; vertical-align:top; padding:11px 13px; border-bottom:1px solid var(--line); }
+th:first-child,td:first-child { border-left:1px solid var(--line); }
+th:last-child,td:last-child { border-right:1px solid var(--line); }
+thead th:first-child { border-top-left-radius:9px; }
+thead th:last-child { border-top-right-radius:9px; }
+tbody tr:nth-child(even) { background:#fafcff; }
+tbody tr:last-child td:first-child { border-bottom-left-radius:9px; }
+tbody tr:last-child td:last-child { border-bottom-right-radius:9px; }
+.task-list-item { list-style:none; margin-left:-1.35rem; }
+.task-list-item-checkbox { accent-color:var(--accent); width:15px; height:15px; margin-right:9px; vertical-align:-2px; }
+code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.9em; background:#f1f5f9; padding:2px 5px; border-radius:5px; }
+pre { overflow:auto; padding:18px 20px; background:var(--code); color:#e5edf8; border-radius:12px; line-height:1.55; font-size:.9rem; box-shadow:inset 0 1px rgba(255,255,255,.05); }
+pre code { padding:0; background:none; color:inherit; font-size:inherit; }
+a { color:var(--accent); }
+footer { text-align:center; color:var(--muted); font-size:.88rem; padding:26px 12px 0; }
+@media(max-width:680px) {
+  .hero { padding:42px 20px 38px; }
+  main { padding:0 12px; margin-top:16px; }
+  article { padding:22px 17px; border-radius:13px; }
+  table { display:block; overflow-x:auto; white-space:normal; }
+  h2 { font-size:1.42rem; }
+}
+@media print {
+  body { background:#fff; font-size:11pt; }
+  .hero { background:#244aa7 !important; print-color-adjust:exact; -webkit-print-color-adjust:exact; padding:28px; }
+  main { max-width:none; margin:0; padding:0; }
+  article { border:0; box-shadow:none; padding:20px 0; }
+  h2,h3 { break-after:avoid; }
+  table,pre,blockquote { break-inside:avoid; }
+  a { text-decoration:none; }
+  footer { padding-top:12px; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Agile • DevOps • Delivery</span>
+    <h1>Agile + DevOps Product Development Playbook</h1>
+    <p>A practical, reusable playbook for taking a software idea from requirements through development, testing and production deployment.</p>
+    <p class="objective"><strong style="color:#fff">Objective:</strong> Every new feature follows the same controlled process, from idea to production.</p>
+  </div>
+</header>
+<main>
+<article>
+<h1>Agile + DevOps Product Development Playbook</h1>
+<p>A practical, reusable playbook for taking a software idea from requirements through development, testing and production deployment.</p>
+<p>This playbook is designed for a Python, HTML, CSS and JavaScript web application, using Git, basic CI/CD and self-hosted infrastructure.</p>
+<p><strong>Objective:</strong> Every new feature follows the same controlled process, from idea to production.</p>
+<h2>The complete development lifecycle</h2>
+<ol>
+<li><p><strong>Idea and requirements</strong> — Understand the problem.</p>
+</li>
+<li><p><strong>User stories</strong> — Describe what users need.</p>
+</li>
+<li><p><strong>Acceptance criteria</strong> — Define expected behaviour.</p>
+</li>
+<li><p><strong>Product backlog</strong> — Organise all work.</p>
+</li>
+<li><p><strong>Prioritisation</strong> — Decide what to build first.</p>
+</li>
+<li><p><strong>Sprint planning</strong> — Select work for the next iteration.</p>
+</li>
+<li><p><strong>Development</strong> — Design, code and commit.</p>
+</li>
+<li><p><strong>CI/CD and testing</strong> — Validate automatically.</p>
+</li>
+<li><p><strong>Release and deployment</strong> — Deliver to production.</p>
+</li>
+<li><p><strong>Monitoring and feedback</strong> — Learn and improve.</p>
+</li>
+</ol>
+<hr />
+<h2>1. Project initiation</h2>
+<p><strong>Purpose:</strong> Establish what you are building and why.</p>
+<h3>Checklist</h3>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Define the business problem.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Identify target users.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Define application objectives.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Identify core features.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Define the Minimum Viable Product (MVP).</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Identify technical constraints.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Define success measures.</p>
+</li>
+</ul>
+<p><strong>Deliverable:</strong> <code>project-brief.md</code></p>
+<h3>Project brief template</h3>
+<pre><code class="language-markdown">
+# Project Brief
+Project name:
+
+Project owner:
+
+Date:
+
+
+
+## Business problem
+What problem are we solving?
+
+
+
+## Target users
+Who will use this application?
+
+
+
+## Objectives
+What should the application achieve?
+
+
+
+## Core features
+1.
+
+2.
+
+3.
+
+
+
+## Technology
+Backend: Python
+
+Frontend: HTML/CSS/JavaScript
+
+Database:
+
+Hosting: Self-hosted
+
+
+
+## MVP scope
+What must be available in the first release?
+
+
+
+## Success criteria
+How will we measure success?
+
+</code></pre>
+<h2>2. Requirements and user stories</h2>
+<p><strong>Purpose:</strong> Translate business needs into actionable development requirements.</p>
+<p>Use this standard user-story format:</p>
+<blockquote>
+<p>As a [user], I want [functionality], so that [benefit].</p>
+</blockquote>
+<h3>Example: US-001 — User registration</h3>
+<p>As a visitor, I want to register an account so that I can access the application.</p>
+<h3>Acceptance criteria</h3>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Registration form is available.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Name, email and password are required.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Email format is validated.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Duplicate email addresses are rejected.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Password meets security requirements.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Password is securely hashed.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Successful registration creates an account.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>User receives appropriate confirmation.</p>
+</li>
+</ul>
+<h3>Given / When / Then example</h3>
+<pre><code class="language-gherkin">
+Feature: User registration
+
+
+
+Scenario: Successful registration
+
+
+
+Given I am a visitor
+
+When I submit valid registration details
+
+Then my account should be created
+
+And I should receive a confirmation
+
+</code></pre>
+<p><strong>Deliverable:</strong> <code>user-stories.md</code></p>
+<h2>3. Product backlog management</h2>
+<p><strong>Purpose:</strong> Maintain one organised list of everything that needs to be developed.</p>
+<p>The backlog can include:</p>
+<ul>
+<li><p>New features.</p>
+</li>
+<li><p>Bug fixes.</p>
+</li>
+<li><p>Technical improvements.</p>
+</li>
+<li><p>Security improvements.</p>
+</li>
+<li><p>Infrastructure work.</p>
+</li>
+<li><p>Documentation.</p>
+</li>
+</ul>
+<h3>Recommended backlog fields</h3>
+<table>
+<thead>
+<tr>
+  <th>Field</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>ID</td>
+  <td>Unique story identifier</td>
+</tr>
+<tr>
+  <td>Title</td>
+  <td>Feature or task name</td>
+</tr>
+<tr>
+  <td>Description</td>
+  <td>User story</td>
+</tr>
+<tr>
+  <td>Priority</td>
+  <td>Must, Should, Could, Won't</td>
+</tr>
+<tr>
+  <td>Estimate</td>
+  <td>Expected development effort</td>
+</tr>
+<tr>
+  <td>Acceptance criteria</td>
+  <td>Completion conditions</td>
+</tr>
+<tr>
+  <td>Status</td>
+  <td>Current progress</td>
+</tr>
+<tr>
+  <td>Release</td>
+  <td>Target version</td>
+</tr>
+</tbody>
+</table>
+<h3>Prioritisation: MoSCoW</h3>
+<ul>
+<li><p><strong>Must:</strong> Essential for the MVP.</p>
+</li>
+<li><p><strong>Should:</strong> Important, but not essential immediately.</p>
+</li>
+<li><p><strong>Could:</strong> Useful enhancement.</p>
+</li>
+<li><p><strong>Won't:</strong> Not included in the current release.</p>
+</li>
+</ul>
+<p><strong>Deliverable:</strong> <code>product-backlog.md</code></p>
+<h2>4. Sprint planning</h2>
+<p><strong>Purpose:</strong> Decide which backlog items you will work on during a development cycle.</p>
+<p>For a solo developer, one-week sprints are a useful starting point. A sprint is a fixed period in which you aim to complete a small collection of work.</p>
+<h3>Example weekly sprint</h3>
+<table>
+<thead>
+<tr>
+  <th>Day</th>
+  <th>Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Monday</td>
+  <td>Review backlog and select tasks</td>
+</tr>
+<tr>
+  <td>Tuesday</td>
+  <td>Development</td>
+</tr>
+<tr>
+  <td>Wednesday</td>
+  <td>Development and unit testing</td>
+</tr>
+<tr>
+  <td>Thursday</td>
+  <td>Integration and testing</td>
+</tr>
+<tr>
+  <td>Friday</td>
+  <td>Review, release and retrospective</td>
+</tr>
+</tbody>
+</table>
+<h3>Sprint planning checklist</h3>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Review outstanding backlog items.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Select highest-priority stories.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Confirm acceptance criteria.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Estimate development effort.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Identify dependencies.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Define sprint objective.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Break stories into technical tasks.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Confirm realistic workload.</p>
+</li>
+</ul>
+<h3>Example sprint</h3>
+<p><strong>Sprint 01 — User authentication</strong></p>
+<p><strong>Sprint objective:</strong> Deliver secure user registration and login.</p>
+<table>
+<thead>
+<tr>
+  <th>Task</th>
+  <th style="text-align:right">Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Design registration page</td>
+  <td style="text-align:right">2 hours</td>
+</tr>
+<tr>
+  <td>Develop registration backend</td>
+  <td style="text-align:right">3 hours</td>
+</tr>
+<tr>
+  <td>Implement password hashing</td>
+  <td style="text-align:right">2 hours</td>
+</tr>
+<tr>
+  <td>Develop login functionality</td>
+  <td style="text-align:right">3 hours</td>
+</tr>
+<tr>
+  <td>Write automated tests</td>
+  <td style="text-align:right">3 hours</td>
+</tr>
+<tr>
+  <td>Integration and validation</td>
+  <td style="text-align:right">2 hours</td>
+</tr>
+<tr>
+  <td><strong>Total</strong></td>
+  <td style="text-align:right"><strong>15 hours</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Completion criteria:</strong> Registration and login work, tests pass and changes are deployed to staging.</p>
+<h2>5. Technical design and development</h2>
+<p><strong>Purpose:</strong> Translate user stories into technical implementation.</p>
+<p>For each story, consider:</p>
+<table>
+<thead>
+<tr>
+  <th>Area</th>
+  <th>Questions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Frontend</td>
+  <td>Which HTML pages, CSS and JavaScript are required?</td>
+</tr>
+<tr>
+  <td>Backend</td>
+  <td>Which Python routes, services and functions are needed?</td>
+</tr>
+<tr>
+  <td>Database</td>
+  <td>Are new tables or fields required?</td>
+</tr>
+<tr>
+  <td>API</td>
+  <td>Are new endpoints required?</td>
+</tr>
+<tr>
+  <td>Security</td>
+  <td>What authentication and validation are needed?</td>
+</tr>
+<tr>
+  <td>Testing</td>
+  <td>How will functionality be verified?</td>
+</tr>
+<tr>
+  <td>Deployment</td>
+  <td>Does this require configuration or migration changes?</td>
+</tr>
+</tbody>
+</table>
+<h3>Development checklist</h3>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Create feature branch.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Review technical design.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Implement backend functionality.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Implement frontend functionality.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Implement database changes.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Add input validation.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Handle errors and exceptions.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Write unit tests.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Update documentation.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Run local quality checks.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Commit changes.</p>
+</li>
+</ul>
+<h3>Branch naming</h3>
+<pre><code class="language-text">
+feature/US-001-user-registration
+
+feature/US-002-user-login
+
+bugfix/US-003-password-validation
+
+</code></pre>
+<h2>6. Code review and source control</h2>
+<p><strong>Purpose:</strong> Ensure changes are safe and maintainable before merging.</p>
+<p>Even as a solo developer, perform a deliberate self-review.</p>
+<h3>Pull request checklist</h3>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Does the implementation meet the story?</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Are all acceptance criteria satisfied?</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Is the code readable?</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Are there unnecessary changes?</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Are secrets or credentials exposed?</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Are error cases handled?</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Are tests included?</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Is documentation updated?</p>
+</li>
+</ul>
+<h3>Recommended Git workflow</h3>
+<pre><code class="language-text">
+main
+
+  |
+
+  +-- feature/US-001
+
+          |
+
+          +-- Develop
+
+          +-- Test
+
+          +-- Commit
+
+          +-- Push
+
+          +-- CI pipeline
+
+          +-- Self-review
+
+          +-- Merge
+
+  |
+
+main
+
+</code></pre>
+<h2>7. Continuous Integration (CI)</h2>
+<p><strong>Purpose:</strong> Automatically validate every code change.</p>
+<p>Configure your pipeline to execute:</p>
+<ol>
+<li><p>Check out source code.</p>
+</li>
+<li><p>Set up Python environment.</p>
+</li>
+<li><p>Install dependencies.</p>
+</li>
+<li><p>Run Ruff.</p>
+</li>
+<li><p>Run Bandit.</p>
+</li>
+<li><p>Run pip-audit.</p>
+</li>
+<li><p>Run secret scanning.</p>
+</li>
+<li><p>Run Pytest.</p>
+</li>
+<li><p>Generate test reports.</p>
+</li>
+<li><p>Fail the pipeline if mandatory checks fail.</p>
+</li>
+</ol>
+<h3>CI checklist</h3>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Pipeline triggers on push and pull request.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Dependencies install successfully.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Linting passes.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Unit tests pass.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Integration tests pass.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Security checks pass.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Test results are recorded.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Build artefact is generated.</p>
+</li>
+</ul>
+<p><strong>Rule:</strong> Failed mandatory CI checks mean the change cannot be merged into the production branch.</p>
+<h2>8. Quality assurance and acceptance testing</h2>
+<p><strong>Purpose:</strong> Confirm the application behaves as expected from the user's perspective.</p>
+<p>For each story, test every acceptance criterion.</p>
+<h3>Example: User registration</h3>
+<table>
+<thead>
+<tr>
+  <th>Test</th>
+  <th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Valid registration</td>
+  <td>Account created</td>
+</tr>
+<tr>
+  <td>Invalid email</td>
+  <td>Validation error</td>
+</tr>
+<tr>
+  <td>Duplicate email</td>
+  <td>Registration rejected</td>
+</tr>
+<tr>
+  <td>Empty password</td>
+  <td>Validation error</td>
+</tr>
+<tr>
+  <td>Weak password</td>
+  <td>Rejected</td>
+</tr>
+<tr>
+  <td>Database unavailable</td>
+  <td>Safe error handling</td>
+</tr>
+</tbody>
+</table>
+<h3>Testing checklist</h3>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Unit tests.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Integration tests.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>API tests.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Frontend tests.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>End-to-end tests.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Negative and edge-case tests.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Security tests.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Regression tests.</p>
+</li>
+</ul>
+<p><strong>Suggested tools:</strong> Pytest, Playwright, Ruff, Bandit and pip-audit.</p>
+<h2>9. Release management</h2>
+<p><strong>Purpose:</strong> Prepare an approved and tested application version.</p>
+<p>A release should contain:</p>
+<ul>
+<li><p>Release version.</p>
+</li>
+<li><p>Completed user stories.</p>
+</li>
+<li><p>Bug fixes.</p>
+</li>
+<li><p>Known limitations.</p>
+</li>
+<li><p>Database migration information.</p>
+</li>
+<li><p>Deployment instructions.</p>
+</li>
+<li><p>Rollback instructions.</p>
+</li>
+</ul>
+<h3>Release notes template</h3>
+<pre><code class="language-markdown">
+# Release v1.0.0
+## Features
+- User registration
+
+- User login
+
+- User dashboard
+
+
+
+## Quality
+- Automated tests passed
+
+- Security checks passed
+
+- Staging validation passed
+
+
+
+## Deployment
+- Database migration required: Yes
+
+- Backup required: Yes
+
+- Rollback plan: Available
+
+
+
+## Release status
+Ready for production
+
+</code></pre>
+<h2>10. Continuous Deployment (CD)</h2>
+<p><strong>Purpose:</strong> Deploy tested application versions to your self-hosted infrastructure.</p>
+<h3>Recommended process</h3>
+<pre><code class="language-text">
+CI successful
+
+     |
+
+Deploy to staging
+
+     |
+
+Smoke and acceptance tests
+
+     |
+
+Production approval
+
+     |
+
+Deploy production
+
+     |
+
+Health checks and monitoring
+
+</code></pre>
+<h3>Deployment checklist</h3>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Confirm release version.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Confirm staging tests pass.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Back up database.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Verify production configuration.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Deploy versioned application artefact.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Apply compatible database migrations.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Restart application service.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Check Nginx and application logs.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Verify application health.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Verify main user journeys.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Record deployment result.</p>
+</li>
+</ul>
+<p>For the self-hosted infrastructure, a suitable starting stack is Linux, Nginx, Gunicorn/Uvicorn, PostgreSQL and systemd.</p>
+<h2>11. Monitoring and operations</h2>
+<p><strong>Purpose:</strong> Ensure the application remains available, secure and reliable.</p>
+<table>
+<thead>
+<tr>
+  <th>Monitoring area</th>
+  <th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Availability</td>
+  <td>Is the application online?</td>
+</tr>
+<tr>
+  <td>Application</td>
+  <td>Are HTTP errors increasing?</td>
+</tr>
+<tr>
+  <td>Performance</td>
+  <td>Are response times acceptable?</td>
+</tr>
+<tr>
+  <td>Database</td>
+  <td>Are connections and queries healthy?</td>
+</tr>
+<tr>
+  <td>Server</td>
+  <td>CPU, memory and disk</td>
+</tr>
+<tr>
+  <td>Security</td>
+  <td>Failed logins and suspicious activity</td>
+</tr>
+<tr>
+  <td>Backups</td>
+  <td>Are backups completing and restorable?</td>
+</tr>
+</tbody>
+</table>
+<h3>Operations checklist</h3>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Configure application logging.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Configure health endpoint.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Monitor HTTP errors.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Monitor server resources.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Configure backup automation.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Configure alerts.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Test backup restoration.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Document incident response.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Review security updates.</p>
+</li>
+</ul>
+<h2>12. Sprint review and continuous improvement</h2>
+<p>At the end of each sprint, review what happened.</p>
+<p>Ask:</p>
+<ol>
+<li><p>What did I complete?</p>
+</li>
+<li><p>What did I not complete?</p>
+</li>
+<li><p>What problems did I encounter?</p>
+</li>
+<li><p>Were the original estimates realistic?</p>
+</li>
+<li><p>Were there unnecessary manual processes?</p>
+</li>
+<li><p>What can I automate?</p>
+</li>
+<li><p>What should I improve in the next sprint?</p>
+</li>
+</ol>
+<p><strong>Deliverable:</strong> <code>sprint-retrospective.md</code></p>
+<h2>13. Definition of Ready (DoR) and Definition of Done (DoD)</h2>
+<p>These prevent incomplete requirements and unfinished development work from moving through the process.</p>
+<h3>Definition of Ready (DoR)</h3>
+<p>A user story is ready for development when:</p>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>User story is documented.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Business value is understood.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Acceptance criteria are defined.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Priority is assigned.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Technical requirements are understood.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Dependencies are identified.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Story is small enough to complete in a sprint.</p>
+</li>
+</ul>
+<h3>Definition of Done (DoD)</h3>
+<p>A user story is complete when:</p>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Code is implemented.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Acceptance criteria are satisfied.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Code is committed and reviewed.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Automated tests pass.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Security checks pass.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Documentation is updated.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>CI pipeline passes.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Staging validation passes.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Production deployment is verified, when the story is part of a production release.</p>
+</li>
+</ul>
+<h2>14. Master workflow checklist</h2>
+<p>Use this reusable checklist for every new software project.</p>
+<h3>Project initiation</h3>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Project brief created.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Business objectives defined.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Target users identified.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>MVP scope agreed.</p>
+</li>
+</ul>
+<h3>Requirements</h3>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>User stories created.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Acceptance criteria defined.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Requirements reviewed.</p>
+</li>
+</ul>
+<h3>Product backlog</h3>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Backlog populated.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Stories prioritised.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Effort estimated.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Dependencies identified.</p>
+</li>
+</ul>
+<h3>Sprint planning</h3>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Sprint objective defined.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Stories selected.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Tasks broken down.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Definition of Ready satisfied.</p>
+</li>
+</ul>
+<h3>Development</h3>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Feature branch created.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Backend implemented.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Frontend implemented.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Unit tests written.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Code committed.</p>
+</li>
+</ul>
+<h3>CI and QA</h3>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Linting passed.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Security checks passed.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Automated tests passed.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Acceptance criteria verified.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Code reviewed.</p>
+</li>
+</ul>
+<h3>Release and deployment</h3>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Release notes created.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Staging validated.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Backup completed.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Production deployed.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Health checks passed.</p>
+</li>
+</ul>
+<h3>Operations</h3>
+<ul>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Monitoring active.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Logs reviewed.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Backups verified.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Incidents documented.</p>
+</li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" type="checkbox"/>Retrospective completed.</p>
+</li>
+</ul>
+<h2>15. Recommended documentation structure</h2>
+<p>Keep the playbook and project documentation in Git so they evolve alongside the software.</p>
+<pre><code class="language-text">
+my-web-app/
+
+|
+
++-- docs/
+
+|   |
+|   +-- project/
+
+|   |   +-- project-brief.md
+
+|   |
+|   +-- requirements/
+
+|   |   +-- user-stories.md
+
+|   |   +-- acceptance-criteria.md
+
+|   |
+|   +-- agile/
+
+|   |   +-- product-backlog.md
+
+|   |   +-- sprint-planning.md
+
+|   |   +-- retrospective.md
+
+|   |
+|   +-- architecture/
+
+|   |   +-- architecture.md
+
+|   |
+|   +-- devops/
+
+|   |   +-- git-workflow.md
+
+|   |   +-- cicd.md
+
+|   |   +-- testing.md
+
+|   |   +-- security.md
+
+|   |   +-- deployment.md
+
+|   |   +-- monitoring.md
+
+|   |   +-- disaster-recovery.md
+
+|   |
+|   +-- releases/
+
+|       +-- release-notes.md
+
+|
+
++-- app/
+
++-- tests/
+
++-- scripts/
+
++-- .github/
+
+    +-- workflows/
+
+</code></pre>
+<h2>16. Repeatable weekly operating routine</h2>
+<table>
+<thead>
+<tr>
+  <th>Activity</th>
+  <th>Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Review and update backlog</td>
+  <td>Weekly</td>
+</tr>
+<tr>
+  <td>Write/refine user stories</td>
+  <td>As required</td>
+</tr>
+<tr>
+  <td>Sprint planning</td>
+  <td>Weekly</td>
+</tr>
+<tr>
+  <td>Development and commits</td>
+  <td>Daily</td>
+</tr>
+<tr>
+  <td>CI checks</td>
+  <td>Every push / PR</td>
+</tr>
+<tr>
+  <td>Testing</td>
+  <td>Every feature</td>
+</tr>
+<tr>
+  <td>Release</td>
+  <td>When features are ready</td>
+</tr>
+<tr>
+  <td>Production monitoring</td>
+  <td>Daily</td>
+</tr>
+<tr>
+  <td>Backup verification</td>
+  <td>Weekly</td>
+</tr>
+<tr>
+  <td>Security and dependency review</td>
+  <td>Monthly</td>
+</tr>
+<tr>
+  <td>Retrospective</td>
+  <td>End of sprint</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Final operating principle</h2>
+<p>The complete process is:</p>
+<pre><code class="language-text">
+Idea
+
+  |
+
+Project requirements
+
+  |
+
+User stories
+
+  |
+
+Acceptance criteria
+
+  |
+
+Product backlog
+
+  |
+
+Prioritisation
+
+  |
+
+Sprint planning
+
+  |
+
+Technical design
+
+  |
+
+Development
+
+  |
+
+CI and automated testing
+
+  |
+
+Code review
+
+  |
+
+Staging
+
+  |
+
+Production release
+
+  |
+
+Monitoring and improvement
+
+  |
+
+Next iteration
+
+</code></pre>
+<p><strong>Agile</strong> tells you how to organise and manage the work.</p>
+<p><strong>DevOps</strong> tells you how to develop, test, deliver and operate the software reliably.</p>
+<p>Your playbook brings both together.</p>
+<p><strong>Recommendation:</strong> Use this as the standard operating procedure for every new Python web application, rather than inventing a new development process for each project.</p>
+
+</article>
+<footer>Agile + DevOps Product Development Playbook · Reusable project guide</footer>
+</main>
+</body>
+</html>
